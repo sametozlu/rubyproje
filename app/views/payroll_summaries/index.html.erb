@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Bordro Özetleri</h2>
+  <% if current_user.hr? %>
+    <%= link_to "Yeni Bordro", new_payroll_summary_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div class="card shadow-sm">
+  <table class="table mb-0">
+    <thead><tr><th>Çalışan</th><th>Dönem</th><th>Brüt</th><th>Net</th><th></th></tr></thead>
+    <tbody>
+      <% @payroll_summaries.each do |payroll| %>
+        <tr>
+          <td><%= payroll.employee.full_name %></td>
+          <td><%= payroll.period_label %></td>
+          <td><%= format_currency(payroll.gross_salary) %></td>
+          <td><%= format_currency(payroll.net_salary) %></td>
+          <td class="text-end"><%= link_to "Detay", payroll, class: "btn btn-sm btn-outline-primary" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

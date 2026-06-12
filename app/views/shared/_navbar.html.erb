@@ -1,0 +1,30 @@
+<nav class="navbar top-navbar px-4 py-3">
+  <div class="d-flex align-items-center gap-2 text-muted small d-none d-md-flex">
+    <i class="bi bi-house-door"></i><span>/</span>
+    <span class="fw-semibold text-dark"><%= content_for(:title) || "Dashboard" %></span>
+  </div>
+
+  <div class="ms-auto d-flex align-items-center gap-2">
+    <%= link_to notifications_path, class: "btn btn-light position-relative rounded-3" do %>
+      <i class="bi bi-bell-fill text-primary"></i>
+      <% unread = current_user.notifications.unread.count %>
+      <% if unread > 0 %>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"><%= unread %></span>
+      <% end %>
+    <% end %>
+
+    <div class="d-flex align-items-center gap-3 ms-2">
+      <div class="user-avatar <%= current_user.role %> d-md-none"><%= user_initials(current_user) %></div>
+      <div class="text-end d-none d-sm-block">
+        <div class="fw-bold" style="font-size: 0.95rem;"><%= current_user.full_name %></div>
+        <span class="role-pill bg-<%= role_pill_class(current_user.role) %> bg-opacity-10 text-<%= role_pill_class(current_user.role) %>">
+          <%= role_label(current_user.role) %>
+        </span>
+      </div>
+    </div>
+
+    <%= button_to session_path, method: :delete, class: "btn btn-outline-danger btn-sm rounded-3 px-3" do %>
+      <i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-sm-inline">Çıkış</span>
+    <% end %>
+  </div>
+</nav>

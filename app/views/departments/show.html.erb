@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><%= @department.name %></h2>
+  <div class="d-flex gap-2">
+    <%= link_to "Düzenle", edit_department_path(@department), class: "btn btn-outline-primary" %>
+    <%= button_to "Sil", @department, method: :delete, class: "btn btn-outline-danger", data: { turbo_confirm: "Emin misiniz?" } %>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <p><strong>Açıklama:</strong> <%= @department.description.presence || "-" %></p>
+    <p><strong>Yönetici:</strong> <%= @department.manager&.full_name || "-" %></p>
+  </div>
+</div>
+
+<h5>Çalışanlar</h5>
+<ul>
+  <% @department.employees.each do |employee| %>
+    <li><%= link_to employee.full_name, employee %></li>
+  <% end %>
+</ul>

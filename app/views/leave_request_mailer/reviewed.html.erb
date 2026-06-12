@@ -1,0 +1,9 @@
+<h2>İzin Talebi Güncellendi</h2>
+<p>Sayın <%= @employee.full_name %>,</p>
+<p>
+  <%= l(@leave_request.start_date) %> — <%= l(@leave_request.end_date) %> tarihleri arası izin talebiniz
+  <strong><%= leave_status_label(@leave_request.status) %></strong>.
+</p>
+<% if @leave_request.review_note.present? %>
+  <p>Not: <%= @leave_request.review_note %></p>
+<% end %>

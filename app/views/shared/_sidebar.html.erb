@@ -1,0 +1,84 @@
+<aside class="sidebar text-white d-flex flex-column">
+  <div class="sidebar-brand p-3 pb-2">
+    <div class="d-flex align-items-center gap-3">
+      <div class="brand-icon"><i class="bi bi-hexagon-fill"></i></div>
+      <div class="min-w-0">
+        <h5 class="fw-bold mb-0 text-truncate">PeopleHub</h5>
+        <small class="text-white-50 d-block text-truncate"><%= current_user.company&.name || "İK Paneli" %></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-nav flex-grow-1 px-2">
+    <nav class="nav flex-column">
+
+      <details class="sidebar-group" open>
+        <summary class="sidebar-group-title">Ana Menü</summary>
+        <div class="sidebar-group-items">
+          <%= render "shared/sidebar_nav_item", path: root_path, icon: "grid-1x2-fill", label: "Dashboard" %>
+          <% if current_employee %>
+            <%= render "shared/sidebar_nav_item", path: profile_path, icon: "person-circle", label: "Profilim" %>
+          <% end %>
+          <%= render "shared/sidebar_nav_item", path: leave_calendar_path, icon: "calendar3", label: "İzin Takvimi" %>
+          <%= render "shared/sidebar_nav_item", path: organization_chart_path, icon: "diagram-3-fill", label: "Org. Şeması" %>
+        </div>
+      </details>
+
+      <% if current_user.hr? || current_user.manager? %>
+        <details class="sidebar-group" open>
+          <summary class="sidebar-group-title">İnsan Kaynakları</summary>
+          <div class="sidebar-group-items">
+            <%= render "shared/sidebar_nav_item", path: employees_path, icon: "people-fill", label: "Çalışanlar" %>
+            <% if current_user.hr? %>
+              <%= render "shared/sidebar_nav_item", path: departments_path, icon: "buildings-fill", label: "Departmanlar" %>
+              <%= render "shared/sidebar_nav_item", path: positions_path, icon: "briefcase-fill", label: "Pozisyonlar" %>
+              <%= render "shared/sidebar_nav_item", path: job_postings_path, icon: "person-plus-fill", label: "İşe Alım" %>
+              <%= render "shared/sidebar_nav_item", path: onboarding_templates_path, icon: "check2-square", label: "Onboarding" %>
+              <%= render "shared/sidebar_nav_item", path: profile_change_requests_path, icon: "pencil-square", label: "Profil Onayları" %>
+            <% end %>
+          </div>
+        </details>
+      <% end %>
+
+      <details class="sidebar-group" open>
+        <summary class="sidebar-group-title">Operasyon</summary>
+        <div class="sidebar-group-items">
+          <%= render "shared/sidebar_nav_item", path: leave_requests_path, icon: "calendar2-week-fill", label: "İzinler" %>
+          <%= render "shared/sidebar_nav_item", path: attendances_path, icon: "clock-fill", label: "Devamsızlık" %>
+          <% if current_user.hr? %>
+            <%= render "shared/sidebar_nav_item", path: shifts_path, icon: "calendar-range", label: "Vardiyalar" %>
+          <% end %>
+          <%= render "shared/sidebar_nav_item", path: overtime_records_path, icon: "hourglass-split", label: "Fazla Mesai" %>
+          <% if current_user.hr? || current_user.manager? %>
+            <%= render "shared/sidebar_nav_item", path: performance_reviews_path, icon: "star-fill", label: "Performans" %>
+          <% end %>
+          <%= render "shared/sidebar_nav_item", path: announcements_path, icon: "megaphone-fill", label: "Duyurular" %>
+          <%= render "shared/sidebar_nav_item", path: documents_path, icon: "file-earmark-text-fill", label: "Evraklar" %>
+          <%= render "shared/sidebar_nav_item", path: payroll_summaries_path, icon: "wallet2", label: "Bordro" %>
+        </div>
+      </details>
+
+      <% if current_user.hr? %>
+        <details class="sidebar-group">
+          <summary class="sidebar-group-title">Analitik & Rapor</summary>
+          <div class="sidebar-group-items">
+            <%= render "shared/sidebar_nav_item", path: analytics_path, icon: "graph-up-arrow", label: "İK Analitiği" %>
+            <%= render "shared/sidebar_nav_item", path: reports_path, icon: "pie-chart-fill", label: "Raporlar" %>
+            <%= render "shared/sidebar_nav_item", path: audit_logs_path, icon: "shield-check", label: "Audit Log" %>
+          </div>
+        </details>
+      <% end %>
+
+    </nav>
+  </div>
+
+  <div class="sidebar-footer p-3 pt-2">
+    <div class="sidebar-user-card d-flex align-items-center gap-2 p-2 rounded-3">
+      <div class="user-avatar <%= current_user.role %>"><%= user_initials(current_user) %></div>
+      <div class="min-w-0 flex-grow-1">
+        <div class="small fw-semibold text-truncate"><%= current_user.full_name %></div>
+        <div class="text-white-50 text-truncate" style="font-size: 0.72rem;"><%= role_label(current_user.role) %></div>
+      </div>
+    </div>
+  </div>
+</aside>

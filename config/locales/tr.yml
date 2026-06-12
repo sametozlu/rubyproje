@@ -1,0 +1,13 @@
+tr:
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "Doğrulama hatası: %{errors}"
+  date:
+    formats:
+      default: "%d.%m.%Y"
+      short: "%d.%m.%Y"
+  time:
+    formats:
+      default: "%d.%m.%Y %H:%M"
+      short: "%d.%m.%Y %H:%M"

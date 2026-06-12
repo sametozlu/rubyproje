@@ -1,0 +1,17 @@
+<% content_for :title, "Bildirimler" %>
+<%= render "shared/page_header", title: "Bildirimler", action: button_to("Tümünü Okundu İşaretle", mark_all_read_notifications_path, method: :patch, class: "btn btn-outline-primary btn-sm") %>
+
+<% @notifications.each do |n| %>
+  <div class="card card-modern mb-2 <%= 'border-primary' unless n.read? %>">
+    <div class="card-body d-flex justify-content-between align-items-start">
+      <div>
+        <div class="fw-semibold"><i class="bi bi-bell me-2 text-primary"></i><%= n.title %></div>
+        <p class="text-muted small mb-1"><%= n.body %></p>
+        <small class="text-muted"><%= l(n.created_at) %></small>
+      </div>
+      <% unless n.read? %>
+        <%= link_to "Görüntüle", mark_read_notification_path(n), data: { turbo_method: :patch }, class: "btn btn-sm btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

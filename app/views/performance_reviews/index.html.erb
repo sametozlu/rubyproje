@@ -1,0 +1,10 @@
+<% content_for :title, "Performans" %>
+<%= render "shared/page_header", title: "Performans Değerlendirme", action: link_to("Yeni Değerlendirme", new_performance_review_path, class: "btn btn-primary") %>
+<div class="card table-card"><table class="table table-modern mb-0">
+  <thead><tr><th>Çalışan</th><th>Yıl</th><th>Puan</th><th>Durum</th><th></th></tr></thead>
+  <tbody><% @reviews.each do |r| %>
+    <tr><td><%= r.employee.full_name %></td><td><%= r.year %></td><td><%="⭐" * r.score %></td>
+    <td><span class="badge bg-info"><%= r.status %></span></td>
+    <td><%= link_to "Detay", r, class: "btn btn-sm btn-outline-primary" %></td></tr>
+  <% end %></tbody>
+</table></div>

@@ -1,0 +1,31 @@
+<%= render "shared/page_header",
+      title: "İzin Talepleri",
+      subtitle: "İzin başvurularını takip et ve yönet",
+      action: (current_employee ? link_to(new_leave_request_path, class: "btn btn-primary") { safe_join([tag.i(class: "bi bi-calendar-plus me-2"), "Yeni Talep"]) } : nil) %>
+
+<div class="card table-card">
+  <table class="table table-modern table-hover mb-0">
+    <thead>
+      <tr>
+        <th>Çalışan</th>
+        <th>Tür</th>
+        <th>Tarih</th>
+        <th>Gün</th>
+        <th>Durum</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @leave_requests.each do |leave| %>
+        <tr>
+          <td><%= leave.employee.full_name %></td>
+          <td><%= leave_type_label(leave.leave_type) %></td>
+          <td><%= l(leave.start_date) %> - <%= l(leave.end_date) %></td>
+          <td><%= leave.days_count %></td>
+          <td><span class="badge bg-<%= status_badge_class(leave.status) %>"><%= leave_status_label(leave.status) %></span></td>
+          <td class="text-end"><%= link_to "Detay", leave, class: "btn btn-sm btn-outline-primary" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

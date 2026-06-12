@@ -1,0 +1,7 @@
+<h2 class="mb-4">Devamsızlık Detayı</h2>
+<div class="card shadow-sm"><div class="card-body">
+  <p><strong>Çalışan:</strong> <%= @attendance.employee.full_name %></p>
+  <p><strong>Tarih:</strong> <%= l(@attendance.work_date) %></p>
+  <p><strong>Durum:</strong> <%= attendance_status_label(@attendance.status) %></p>
+  <p><strong>Not:</strong> <%= @attendance.notes || "-" %></p>
+</div></div>

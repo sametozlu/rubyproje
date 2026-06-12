@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><%= @employee.full_name %></h2>
+  <%= link_to "Düzenle", edit_employee_path(@employee), class: "btn btn-outline-primary" if current_user.hr? || manages_employee?(@employee) %>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5>Genel Bilgiler</h5>
+      <p><strong>Sicil:</strong> <%= @employee.employee_number %></p>
+      <p><strong>E-posta:</strong> <%= @employee.email_address %></p>
+      <p><strong>Departman:</strong> <%= @employee.department&.name || "-" %></p>
+      <p><strong>Pozisyon:</strong> <%= @employee.position&.title || "-" %></p>
+      <p><strong>Yönetici:</strong> <%= @employee.manager&.full_name || "-" %></p>
+      <p><strong>İşe Giriş:</strong> <%= l(@employee.hire_date) %></p>
+      <p><strong>Durum:</strong> <span class="badge bg-<%= status_badge_class(@employee.status) %>"><%= employee_status_label(@employee.status) %></span></p>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5>İletişim & Maaş</h5>
+      <p><strong>Telefon:</strong> <%= @employee.phone || "-" %></p>
+      <% if current_user.hr? %>
+        <p><strong>Maaş:</strong> <%= format_currency(@employee.salary) if @employee.salary %></p>
+      <% end %>
+      <p><strong>Rol:</strong> <%= role_label(@employee.role) %></p>
+    </div></div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<h2 class="mb-4">İzin Talebi Detayı</h2>
+
+<div class="card shadow-sm mb-4"><div class="card-body">
+  <p><strong>Çalışan:</strong> <%= @leave_request.employee.full_name %></p>
+  <p><strong>Tür:</strong> <%= leave_type_label(@leave_request.leave_type) %></p>
+  <p><strong>Tarih:</strong> <%= l(@leave_request.start_date) %> - <%= l(@leave_request.end_date) %> (<%= @leave_request.days_count %> gün)</p>
+  <p><strong>Durum:</strong> <span class="badge bg-<%= status_badge_class(@leave_request.status) %>"><%= leave_status_label(@leave_request.status) %></span></p>
+  <p><strong>Açıklama:</strong> <%= @leave_request.reason || "-" %></p>
+  <% if @leave_request.reviewed_at %>
+    <p><strong>İnceleyen:</strong> <%= @leave_request.reviewer&.full_name %> · <%= l(@leave_request.reviewed_at) %></p>
+    <p><strong>Not:</strong> <%= @leave_request.review_note || "-" %></p>
+  <% end %>
+</div></div>
+
+<% if @leave_request.pending? %>
+  <div class="d-flex gap-2">
+    <% if can_review_leave?(@leave_request) %>
+      <%= form_with url: approve_leave_request_path(@leave_request), method: :post, class: "d-inline" do %>
+        <%= text_field_tag :review_note, nil, class: "form-control d-inline-block w-auto me-2", placeholder: "Onay notu (opsiyonel)" %>
+        <%= submit_tag "Onayla", class: "btn btn-success" %>
+      <% end %>
+      <%= form_with url: reject_leave_request_path(@leave_request), method: :post, class: "d-inline ms-2" do %>
+        <%= text_field_tag :review_note, nil, class: "form-control d-inline-block w-auto me-2", placeholder: "Red nedeni", required: true %>
+        <%= submit_tag "Reddet", class: "btn btn-danger" %>
+      <% end %>
+    <% end %>
+    <% if @leave_request.employee == current_employee %>
+      <%= button_to "İptal Et", cancel_leave_request_path(@leave_request), method: :post, class: "btn btn-outline-secondary" %>
+    <% end %>
+  </div>
+<% end %>

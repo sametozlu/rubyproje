@@ -1,0 +1,33 @@
+<%= render "shared/page_header",
+      title: "Çalışanlar",
+      subtitle: "Tüm personel kayıtlarını yönet",
+      action: (current_user.hr? ? link_to(new_employee_path, class: "btn btn-primary") { safe_join([tag.i(class: "bi bi-person-plus-fill me-2"), "Yeni Çalışan"]) } : nil) %>
+
+<div class="card table-card">
+  <table class="table table-modern table-hover mb-0">
+    <thead>
+      <tr>
+        <th>Sicil</th>
+        <th>Ad Soyad</th>
+        <th>Departman</th>
+        <th>Pozisyon</th>
+        <th>Rol</th>
+        <th>Durum</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @employees.each do |employee| %>
+        <tr>
+          <td><%= employee.employee_number %></td>
+          <td><%= employee.full_name %></td>
+          <td><%= employee.department&.name || "-" %></td>
+          <td><%= employee.position&.title || "-" %></td>
+          <td><%= role_label(employee.role) %></td>
+          <td><span class="badge bg-<%= status_badge_class(employee.status) %>"><%= employee_status_label(employee.status) %></span></td>
+          <td class="text-end"><%= link_to "Görüntüle", employee, class: "btn btn-sm btn-outline-primary" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

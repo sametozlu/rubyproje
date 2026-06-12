@@ -1,0 +1,14 @@
+<h2 class="mb-4"><%= @announcement.title %></h2>
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <p class="text-muted small">Yazar: <%= @announcement.author.full_name %></p>
+  <div><%= simple_format(@announcement.body) %></div>
+</div></div>
+<% if current_user.hr? %>
+  <div class="d-flex gap-2">
+    <%= link_to "Düzenle", edit_announcement_path(@announcement), class: "btn btn-outline-primary" %>
+    <% unless @announcement.published? %>
+      <%= button_to "Yayınla", publish_announcement_path(@announcement), method: :patch, class: "btn btn-success" %>
+    <% end %>
+    <%= button_to "Sil", @announcement, method: :delete, class: "btn btn-outline-danger", data: { turbo_confirm: "Emin misiniz?" } %>
+  </div>
+<% end %>

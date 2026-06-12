@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Pozisyonlar</h2>
+  <%= link_to "Yeni Pozisyon", new_position_path, class: "btn btn-primary" %>
+</div>
+
+<div class="card shadow-sm">
+  <table class="table mb-0">
+    <thead><tr><th>Pozisyon</th><th>Departman</th><th>Seviye</th><th></th></tr></thead>
+    <tbody>
+      <% @positions.each do |position| %>
+        <tr>
+          <td><%= position.title %></td>
+          <td><%= position.department.name %></td>
+          <td><%= position.level || "-" %></td>
+          <td class="text-end"><%= link_to "Görüntüle", position, class: "btn btn-sm btn-outline-primary" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

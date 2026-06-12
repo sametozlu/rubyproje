@@ -1,0 +1,7 @@
+<h2 class="mb-4"><%= @document.title %></h2>
+<div class="card shadow-sm"><div class="card-body">
+  <p><strong>Çalışan:</strong> <%= @document.employee.full_name %></p>
+  <p><strong>Tür:</strong> <%= document_type_label(@document.document_type) %></p>
+  <p><strong>Dosya:</strong> <%= @document.file.filename if @document.file.attached? %></p>
+  <%= link_to "İndir", download_document_path(@document), class: "btn btn-primary" %>
+</div></div>

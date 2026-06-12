@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <title>Bordro Raporu</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; color: #111; }
+      h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+      table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      th, td { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 14px; }
+      th { background: #f5f5f5; }
+      @media print { .no-print { display: none; } }
+    </style>
+  </head>
+  <body>
+    <button class="no-print" onclick="window.print()">Yazdır / PDF Kaydet</button>
+    <%= yield %>
+  </body>
+</html>

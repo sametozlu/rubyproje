@@ -1,0 +1,11 @@
+<% content_for :title, "İşe Alım" %>
+<%= render "shared/page_header", title: "Açık Pozisyonlar", action: (current_user.hr? ? link_to("Yeni İlan", new_job_posting_path, class: "btn btn-primary") : nil) %>
+<% @postings.each do |p| %>
+  <div class="card announcement-card mb-3">
+    <div class="card-body d-flex justify-content-between">
+      <div><h5 class="mb-1"><%= link_to p.title, p, class: "text-decoration-none" %></h5>
+      <small class="text-muted"><%= p.department&.name %> · <%= p.job_applications.count %> başvuru</small></div>
+      <span class="badge bg-<%= p.open? ? 'success' : 'secondary' %>"><%= p.status %></span>
+    </div>
+  </div>
+<% end %>

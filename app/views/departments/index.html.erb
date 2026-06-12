@@ -1,0 +1,31 @@
+<%= render "shared/page_header",
+      title: "Departmanlar",
+      subtitle: "Şirket organizasyon yapısı",
+      action: link_to(new_department_path, class: "btn btn-primary") { safe_join([tag.i(class: "bi bi-plus-lg me-2"), "Yeni Departman"]) } %>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Ad</th>
+          <th>Yönetici</th>
+          <th>Çalışan Sayısı</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @departments.each do |department| %>
+          <tr>
+            <td><%= department.name %></td>
+            <td><%= department.manager&.full_name || "-" %></td>
+            <td><%= department.employees.count %></td>
+            <td class="text-end">
+              <%= link_to "Görüntüle", department, class: "btn btn-sm btn-outline-primary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

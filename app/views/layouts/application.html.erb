@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <title><%= content_for(:title) || "İK Yönetim Sistemi" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= yield :head %>
+  </head>
+
+  <body class="<%= authenticated? ? 'app-body' : '' %>">
+    <% if authenticated? %>
+      <div class="d-flex">
+        <%= render "shared/sidebar" %>
+        <main class="flex-grow-1 min-vh-100 app-main">
+          <%= render "shared/navbar" %>
+          <div class="container-fluid py-4 px-4">
+            <%= render "shared/flash" %>
+            <%= yield %>
+          </div>
+        </main>
+      </div>
+    <% else %>
+      <div class="auth-wrapper d-flex align-items-center justify-content-center min-vh-100 p-3">
+        <div class="w-100" style="max-width: 440px;">
+          <%= render "shared/flash" %>
+          <%= yield %>
+        </div>
+      </div>
+    <% end %>
+  </body>
+</html>

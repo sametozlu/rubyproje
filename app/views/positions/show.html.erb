@@ -1,0 +1,7 @@
+<h2 class="mb-4"><%= @position.title %></h2>
+<div class="card shadow-sm"><div class="card-body">
+  <p><strong>Departman:</strong> <%= @position.department.name %></p>
+  <p><strong>Seviye:</strong> <%= @position.level || "-" %></p>
+  <p><strong>Açıklama:</strong> <%= @position.description || "-" %></p>
+  <%= link_to "Düzenle", edit_position_path(@position), class: "btn btn-outline-primary" %>
+</div></div>

@@ -1,0 +1,122 @@
+<% content_for :title, "Dashboard" %>
+
+<div class="welcome-banner mb-4">
+  <i class="bi bi-stars banner-icon"></i>
+  <h2 class="mb-2">Hoş geldin, <%= current_user.first_name %>! 👋</h2>
+  <p class="mb-0">Bugün İK panelinde neler oluyor, bir göz at.
+    <% if @remaining_leave %><span class="ms-2 badge bg-light text-dark">Kalan izin: <%= @remaining_leave %> gün</span><% end %>
+  </p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <%= render "shared/stat_card", label: "Aktif Çalışan", value: @employee_count, icon: "people-fill", color: "indigo" %>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <%= render "shared/stat_card", label: "Departman", value: @department_count, icon: "buildings-fill", color: "teal" %>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <%= render "shared/stat_card", label: "Bekleyen İzin", value: @pending_leaves, icon: "hourglass-split", color: "orange" %>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <%= render "shared/stat_card", label: "Rolün", value: role_label(current_user.role), icon: "person-badge-fill", color: "pink" %>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card card-modern">
+      <div class="card-header">
+        <i class="bi bi-megaphone-fill"></i> Son Duyurular
+      </div>
+      <div class="list-group list-group-flush">
+        <% @recent_announcements.each do |announcement| %>
+          <%= link_to announcement_path(announcement), class: "list-group-item list-group-item-action" do %>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center gap-2">
+                <% if announcement.pinned? %>
+                  <i class="bi bi-pin-angle-fill text-warning"></i>
+                <% else %>
+                  <i class="bi bi-chat-square-text text-primary opacity-50"></i>
+                <% end %>
+                <span class="fw-semibold"><%= announcement.title %></span>
+              </div>
+              <small class="text-muted"><%= l(announcement.published_at, format: :short) if announcement.published_at %></small>
+            </div>
+          <% end %>
+        <% end %>
+        <% if @recent_announcements.empty? %>
+          <div class="list-group-item text-muted py-4 text-center">
+            <i class="bi bi-inbox fs-3 d-block mb-2 opacity-25"></i>
+            Henüz duyuru yok.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <% if current_user.hr? %>
+    <div class="col-lg-5">
+      <div class="card card-modern">
+        <div class="card-header">
+          <i class="bi bi-activity"></i> Son İşlemler
+        </div>
+        <div class="list-group list-group-flush">
+          <% @recent_audit_logs.each do |log| %>
+            <div class="list-group-item">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="audit-action">
+                  <i class="bi bi-<%= audit_action_icon(log.action) %> me-1"></i>
+                  <%= audit_action_label(log.action) %>
+                </span>
+              </div>
+              <div class="small text-muted">
+                <i class="bi bi-person me-1"></i><%= log.user&.full_name || "Sistem" %>
+                <span class="mx-1">·</span>
+                <i class="bi bi-clock me-1"></i><%= l(log.created_at, format: :short) %>
+              </div>
+            </div>
+          <% end %>
+          <% if @recent_audit_logs.empty? %>
+            <div class="list-group-item text-muted py-4 text-center">Henüz kayıt yok.</div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <div class="col-lg-5">
+      <div class="card card-modern h-100">
+        <div class="card-header"><i class="bi bi-lightning-charge-fill"></i> Hızlı İşlemler</div>
+        <div class="card-body d-flex flex-column gap-2">
+          <%= link_to new_leave_request_path, class: "btn btn-outline-primary text-start" do %>
+            <i class="bi bi-calendar-plus me-2"></i> İzin Talebi Oluştur
+          <% end %>
+          <%= link_to leave_requests_path, class: "btn btn-outline-primary text-start" do %>
+            <i class="bi bi-list-check me-2"></i> İzinlerimi Görüntüle
+          <% end %>
+          <%= link_to payroll_summaries_path, class: "btn btn-outline-primary text-start" do %>
+            <i class="bi bi-wallet2 me-2"></i> Bordromu Görüntüle
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if current_user.hr? %>
+  <div class="row g-4 mt-1">
+    <div class="col-md-6"><div class="card card-modern"><div class="card-header"><i class="bi bi-bar-chart-fill"></i> İzin Dağılımı</div><div class="card-body"><canvas id="dashLeaveChart" height="180"></canvas></div></div></div>
+    <div class="col-md-6"><div class="card card-modern"><div class="card-header"><i class="bi bi-pie-chart-fill"></i> Departmanlar</div><div class="card-body"><canvas id="dashDeptChart" height="180"></canvas></div></div></div>
+  </div>
+  <% content_for :head do %>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+      document.addEventListener("turbo:load", () => {
+        const leave = <%= raw @leave_chart.transform_keys { |k| leave_type_label(k) }.to_json %>;
+        if (document.getElementById("dashLeaveChart")) new Chart(document.getElementById("dashLeaveChart"), { type: "bar", data: { labels: Object.keys(leave), datasets: [{ data: Object.values(leave), backgroundColor: "#6366f1" }] }, options: { plugins: { legend: { display: false } } } });
+        const dept = <%= raw @dept_chart.to_json %>;
+        if (document.getElementById("dashDeptChart")) new Chart(document.getElementById("dashDeptChart"), { type: "doughnut", data: { labels: Object.keys(dept), datasets: [{ data: Object.values(dept), backgroundColor: ["#6366f1","#14b8a6","#f97316","#ec4899","#8b5cf6","#06b6d4"] }] } });
+      });
+    </script>
+  <% end %>
+<% end %>

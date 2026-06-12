@@ -1,0 +1,8 @@
+<% content_for :title, "Performans Detay" %>
+<div class="card card-modern"><div class="card-body">
+  <h4><%= @review.employee.full_name %> — <%= @review.year %></h4>
+  <p><strong>Puan:</strong> <%= "⭐" * @review.score %></p>
+  <p><strong>Hedefler:</strong> <%= simple_format(@review.goals.to_s) %></p>
+  <p><strong>Geri Bildirim:</strong> <%= simple_format(@review.feedback.to_s) %></p>
+  <%= link_to "Düzenle", edit_performance_review_path(@review), class: "btn btn-outline-primary" %>
+</div></div>

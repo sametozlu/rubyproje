@@ -1,0 +1,13 @@
+<% content_for :title, "Fazla Mesai" %>
+<%= render "shared/page_header", title: "Fazla Mesai", action: link_to("Yeni Kayıt", new_overtime_record_path, class: "btn btn-primary") %>
+<div class="card table-card"><table class="table table-modern mb-0">
+  <thead><tr><th>Çalışan</th><th>Tarih</th><th>Saat</th><th>Durum</th><th></th></tr></thead>
+  <tbody><% @records.each do |r| %>
+    <tr><td><%= r.employee.full_name %></td><td><%= l(r.work_date) %></td><td><%= r.hours %>s</td>
+    <td><span class="badge bg-<%= status_badge_class(r.status) %>"><%= r.status %></span></td>
+    <td><% if r.pending? && (current_user.hr? || current_user.manager?) %>
+      <%= button_to "Onayla", approve_overtime_record_path(r), method: :post, class: "btn btn-sm btn-success" %>
+      <%= button_to "Reddet", reject_overtime_record_path(r), method: :post, class: "btn btn-sm btn-danger" %>
+    <% end %></td></tr>
+  <% end %></tbody>
+</table></div>

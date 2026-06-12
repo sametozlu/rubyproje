@@ -1,0 +1,16 @@
+<%= form_with model: announcement do |form| %>
+  <%= render "shared/errors", object: announcement %>
+  <div class="mb-3">
+    <%= form.label :title, "Başlık", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :body, "İçerik", class: "form-label" %>
+    <%= form.text_area :body, class: "form-control", rows: 6, required: true %>
+  </div>
+  <div class="form-check mb-3">
+    <%= form.check_box :pinned, class: "form-check-input" %>
+    <%= form.label :pinned, "Sabitle", class: "form-check-label" %>
+  </div>
+  <%= form.submit "Kaydet", class: "btn btn-primary" %>
+<% end %>

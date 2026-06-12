@@ -1,0 +1,19 @@
+<%= render "shared/page_header",
+      title: "Duyurular",
+      subtitle: "Şirket içi haberler ve bildirimler",
+      action: (current_user.hr? ? link_to(new_announcement_path, class: "btn btn-primary") { safe_join([tag.i(class: "bi bi-megaphone me-2"), "Yeni Duyuru"]) } : nil) %>
+
+<% @announcements.each do |announcement| %>
+  <div class="card announcement-card mb-3 <%= 'pinned' if announcement.pinned? %>">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <h5 class="mb-1">
+          <% if announcement.pinned? %><i class="bi bi-pin-angle-fill text-warning"></i> <% end %>
+          <%= link_to announcement.title, announcement, class: "text-decoration-none" %>
+        </h5>
+        <small class="text-muted"><%= announcement.published_at ? l(announcement.published_at) : "Taslak" %></small>
+      </div>
+      <p class="text-muted mb-0"><%= truncate(announcement.body, length: 160) %></p>
+    </div>
+  </div>
+<% end %>

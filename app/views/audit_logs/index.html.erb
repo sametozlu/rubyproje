@@ -1,0 +1,23 @@
+<%= render "shared/page_header", title: "Audit Log", subtitle: "Sistemdeki tüm işlem kayıtları" %>
+
+<div class="card table-card">
+  <table class="table table-modern table-sm mb-0">
+    <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>İşlem</th><th>Kayıt</th><th>IP</th></tr></thead>
+    <tbody>
+      <% @audit_logs.each do |log| %>
+        <tr>
+          <td><%= l(log.created_at) %></td>
+          <td><%= log.user&.full_name || "-" %></td>
+          <td>
+            <span class="audit-action">
+              <i class="bi bi-<%= audit_action_icon(log.action) %> me-1"></i>
+              <%= audit_action_label(log.action) %>
+            </span>
+          </td>
+          <td><%= audit_record_label(log) %></td>
+          <td><%= log.ip_address %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

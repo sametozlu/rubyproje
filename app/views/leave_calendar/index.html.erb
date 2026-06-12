@@ -1,0 +1,27 @@
+<% content_for :title, "İzin Takvimi" %>
+<%= render "shared/page_header", title: "İzin Takvimi", subtitle: l(@date, format: "%B %Y") %>
+
+<div class="d-flex gap-2 mb-3">
+  <%= link_to leave_calendar_path(month: (@date - 1.month).strftime("%Y-%m")), class: "btn btn-outline-primary btn-sm" do %><i class="bi bi-chevron-left"></i><% end %>
+  <%= link_to leave_calendar_path(month: (@date + 1.month).strftime("%Y-%m")), class: "btn btn-outline-primary btn-sm" do %><i class="bi bi-chevron-right"></i><% end %>
+</div>
+
+<div class="card table-card p-3">
+  <div class="calendar-grid">
+    <div class="calendar-row calendar-head">
+      <% %w[Pzt Sal Çar Per Cum Cmt Paz].each do |d| %><div class="calendar-cell head"><%= d %></div><% end %>
+    </div>
+    <% @calendar_weeks.each do |week| %>
+      <div class="calendar-row">
+        <% week.each do |day| %>
+          <div class="calendar-cell <%= 'other-month' unless day[:current_month] %> <%= 'has-leave' if day[:leaves].any? %>">
+            <div class="day-num"><%= day[:date].day %></div>
+            <% day[:leaves].first(2).each do |leave| %>
+              <div class="leave-pill" title="<%= leave.employee.full_name %>"><%= leave.employee.user.first_name[0] %>. <%= leave.employee.user.last_name %></div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

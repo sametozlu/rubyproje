@@ -1,0 +1,22 @@
+<%= form_with model: leave_request do |form| %>
+  <%= render "shared/errors", object: leave_request %>
+  <div class="mb-3">
+    <%= form.label :leave_type, "İzin Türü", class: "form-label" %>
+    <%= form.select :leave_type, LeaveRequest.leave_types.keys.map { |t| [leave_type_label(t), t] }, {}, class: "form-select" %>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :start_date, "Başlangıç", class: "form-label" %>
+      <%= form.date_field :start_date, class: "form-control", required: true %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= form.label :end_date, "Bitiş", class: "form-label" %>
+      <%= form.date_field :end_date, class: "form-control", required: true %>
+    </div>
+  </div>
+  <div class="mb-3">
+    <%= form.label :reason, "Açıklama", class: "form-label" %>
+    <%= form.text_area :reason, class: "form-control", rows: 3 %>
+  </div>
+  <%= form.submit "Talep Oluştur", class: "btn btn-primary" %>
+<% end %>

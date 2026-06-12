@@ -1,0 +1,12 @@
+<% content_for :title, "Profil Onayları" %>
+<%= render "shared/page_header", title: "Profil Değişiklik Talepleri" %>
+<div class="card table-card"><table class="table table-modern mb-0">
+  <thead><tr><th>Çalışan</th><th>Alan</th><th>Eski</th><th>Yeni</th><th></th></tr></thead>
+  <tbody><% @requests.each do |r| %>
+    <tr><td><%= r.employee.full_name %></td><td><%= r.field_label %></td><td><%= r.old_value || "-" %></td><td><%= r.new_value %></td>
+    <td>
+      <%= button_to "Onayla", approve_profile_change_request_path(r), method: :post, class: "btn btn-sm btn-success" %>
+      <%= button_to "Reddet", reject_profile_change_request_path(r), method: :post, class: "btn btn-sm btn-outline-danger" %>
+    </td></tr>
+  <% end %></tbody>
+</table></div>

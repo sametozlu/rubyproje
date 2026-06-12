@@ -1,0 +1,24 @@
+<% content_for :title, "Organizasyon Şeması" %>
+<%= render "shared/page_header", title: "Organizasyon Şeması", subtitle: "Departman ve raporlama yapısı" %>
+
+<div class="row g-4">
+  <% @departments.each do |dept| %>
+    <div class="col-md-6">
+      <div class="card card-modern h-100">
+        <div class="card-header"><i class="bi bi-building"></i> <%= dept.name %></div>
+        <div class="card-body">
+          <p class="small text-muted mb-2">Yönetici: <strong><%= dept.manager&.full_name || "—" %></strong></p>
+          <ul class="list-unstyled mb-0">
+            <% dept.employees.active_employees.limit(8).each do |emp| %>
+              <li class="mb-2 d-flex align-items-center gap-2">
+                <div class="user-avatar employee" style="width:32px;height:32px;font-size:.75rem;"><%= user_initials(emp.user) %></div>
+                <%= link_to emp.full_name, emp, class: "text-decoration-none" %>
+                <small class="text-muted"><%= emp.position&.title %></small>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

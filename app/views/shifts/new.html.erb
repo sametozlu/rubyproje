@@ -1,0 +1,10 @@
+<% content_for :title, "Yeni Vardiya" %>
+<div class="card card-modern"><div class="card-body">
+<%= form_with model: @shift do |f| %>
+  <div class="mb-3"><%= f.label :name, class: "form-label" %><%= f.text_field :name, class: "form-control" %></div>
+  <div class="row"><div class="col-6 mb-3"><%= f.label :start_time, class: "form-label" %><%= f.time_field :start_time, class: "form-control" %></div>
+  <div class="col-6 mb-3"><%= f.label :end_time, class: "form-label" %><%= f.time_field :end_time, class: "form-control" %></div></div>
+  <div class="mb-3"><%= f.label :color, class: "form-label" %><%= f.color_field :color, class: "form-control form-control-color" %></div>
+  <%= f.submit "Kaydet", class: "btn btn-primary" %>
+<% end %>
+</div></div>

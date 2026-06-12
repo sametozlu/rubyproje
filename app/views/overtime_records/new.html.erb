@@ -1,0 +1,9 @@
+<% content_for :title, "Fazla Mesai" %>
+<div class="card card-modern"><div class="card-body">
+<%= form_with model: @record do |f| %>
+  <div class="mb-3"><%= f.label :work_date, class: "form-label" %><%= f.date_field :work_date, class: "form-control" %></div>
+  <div class="mb-3"><%= f.label :hours, "Saat", class: "form-label" %><%= f.number_field :hours, step: 0.5, class: "form-control" %></div>
+  <div class="mb-3"><%= f.label :reason, class: "form-label" %><%= f.text_area :reason, class: "form-control", rows: 2 %></div>
+  <%= f.submit "Gönder", class: "btn btn-primary" %>
+<% end %>
+</div></div>

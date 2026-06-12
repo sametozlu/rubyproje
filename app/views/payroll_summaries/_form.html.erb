@@ -1,0 +1,42 @@
+<%= form_with model: payroll_summary do |form| %>
+  <%= render "shared/errors", object: payroll_summary %>
+  <div class="mb-3">
+    <%= form.label :employee_id, "Çalışan", class: "form-label" %>
+    <%= form.collection_select :employee_id, @employees, :id, :full_name, {}, class: "form-select", required: true %>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :year, "Yıl", class: "form-label" %>
+      <%= form.number_field :year, class: "form-control", required: true %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= form.label :month, "Ay", class: "form-label" %>
+      <%= form.number_field :month, class: "form-control", min: 1, max: 12, required: true %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :gross_salary, "Brüt Maaş", class: "form-label" %>
+      <%= form.number_field :gross_salary, class: "form-control", step: 0.01, required: true %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= form.label :tax_deduction, "Vergi Kesintisi", class: "form-label" %>
+      <%= form.number_field :tax_deduction, class: "form-control", step: 0.01 %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= form.label :insurance_deduction, "SGK Kesintisi", class: "form-label" %>
+      <%= form.number_field :insurance_deduction, class: "form-control", step: 0.01 %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= form.label :other_deduction, "Diğer Kesintiler", class: "form-label" %>
+      <%= form.number_field :other_deduction, class: "form-control", step: 0.01 %>
+    </div>
+  </div>
+  <div class="mb-3">
+    <%= form.label :notes, "Not", class: "form-label" %>
+    <%= form.text_area :notes, class: "form-control", rows: 2 %>
+  </div>
+  <%= form.submit "Kaydet", class: "btn btn-primary" %>
+<% end %>

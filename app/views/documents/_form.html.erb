@@ -1,0 +1,24 @@
+<%= form_with model: document, html: { multipart: true } do |form| %>
+  <%= render "shared/errors", object: document %>
+  <div class="mb-3">
+    <%= form.label :employee_id, "Çalışan", class: "form-label" %>
+    <%= form.collection_select :employee_id, @employees, :id, :full_name, {}, class: "form-select", required: true %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :title, "Başlık", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :document_type, "Evrak Türü", class: "form-label" %>
+    <%= form.select :document_type, Document.document_types.keys.map { |t| [document_type_label(t), t] }, {}, class: "form-select" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :file, "Dosya", class: "form-label" %>
+    <%= form.file_field :file, class: "form-control", required: document.new_record? %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :description, "Açıklama", class: "form-label" %>
+    <%= form.text_area :description, class: "form-control", rows: 2 %>
+  </div>
+  <%= form.submit "Yükle", class: "btn btn-primary" %>
+<% end %>

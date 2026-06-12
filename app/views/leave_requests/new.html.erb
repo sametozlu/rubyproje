@@ -1,0 +1,3 @@
+<% content_for :title, "Yeni İzin" %>
+<%= render "shared/page_header", title: "Yeni İzin Talebi", subtitle: "Kalan yıllık izin hakkınız: #{current_employee.remaining_annual_leave} gün" %>
+<div class="card card-modern"><div class="card-body"><%= render "form", leave_request: @leave_request %></div></div>

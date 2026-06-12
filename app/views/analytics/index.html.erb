@@ -1,0 +1,26 @@
+<% content_for :title, "İK Analitiği" %>
+<%= render "shared/page_header", title: "İK Analitiği", subtitle: "Şirket geneli metrikler" %>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><%= render "shared/stat_card", label: "Toplam Çalışan", value: @total_employees, icon: "people-fill", color: "indigo" %></div>
+  <div class="col-md-3"><%= render "shared/stat_card", label: "Ort. Kıdem", value: "#{@avg_tenure} yıl", icon: "award", color: "teal" %></div>
+  <div class="col-md-3"><%= render "shared/stat_card", label: "Ayrılan", value: @turnover_count, icon: "person-x", color: "orange" %></div>
+  <div class="col-md-3"><%= render "shared/stat_card", label: "Ort. Net Maaş", value: format_currency(@payroll_avg || 0), icon: "cash", color: "pink" %></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6"><div class="card card-modern"><div class="card-header">Departman Dağılımı</div><div class="card-body"><canvas id="deptChart" height="200"></canvas></div></div></div>
+  <div class="col-md-6"><div class="card card-modern"><div class="card-header">İzin Türleri</div><div class="card-body"><canvas id="leaveChart" height="200"></canvas></div></div></div>
+</div>
+
+<% content_for :head do %>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script>
+    document.addEventListener("turbo:load", () => {
+      const dept = <%= raw @dept_distribution.to_json %>;
+      new Chart(document.getElementById("deptChart"), { type: "doughnut", data: { labels: Object.keys(dept), datasets: [{ data: Object.values(dept), backgroundColor: ["#6366f1","#14b8a6","#f97316","#ec4899","#8b5cf6"] }] } });
+      const leave = <%= raw @leave_by_type.map { |k, v| [leave_type_label(k), v] }.to_h.to_json %>;
+      new Chart(document.getElementById("leaveChart"), { type: "bar", data: { labels: Object.keys(leave), datasets: [{ label: "İzin", data: Object.values(leave), backgroundColor: "#6366f1" }] }, options: { plugins: { legend: { display: false } } } });
+    });
+  </script>
+<% end %>

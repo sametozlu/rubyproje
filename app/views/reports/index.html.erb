@@ -1,0 +1,50 @@
+<h2 class="mb-4">Raporlar</h2>
+
+<%= form_with url: reports_path, method: :get, class: "row g-3 mb-4" do %>
+  <div class="col-auto">
+    <%= number_field_tag :year, @year, class: "form-control", min: 2020, max: 2100 %>
+  </div>
+  <div class="col-auto">
+    <%= number_field_tag :month, @month, class: "form-control", min: 1, max: 12 %>
+  </div>
+  <div class="col-auto">
+    <%= submit_tag "Filtrele", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card"><div class="card-body">
+      <div class="text-muted small">Toplam Net Bordro</div>
+      <div class="h3"><%= format_currency(@payroll_total) %></div>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat-card"><div class="card-body">
+      <div class="text-muted small">Aktif Çalışan</div>
+      <div class="h3"><%= @employees.count %></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="d-flex gap-2 mb-4">
+  <%= link_to "CSV İndir", export_reports_path(year: @year, month: @month, format: :csv), class: "btn btn-outline-success" %>
+  <%= link_to "Yazdırılabilir Rapor", export_reports_path(year: @year, month: @month, format: :html), class: "btn btn-outline-primary", target: "_blank" %>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-header">İzin İstatistikleri</div><div class="card-body">
+      <% @leave_stats.each do |type, count| %>
+        <p><%= leave_type_label(type) %>: <strong><%= count %></strong></p>
+      <% end %>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-header">Devamsızlık İstatistikleri</div><div class="card-body">
+      <% @attendance_stats.each do |status, count| %>
+        <p><%= attendance_status_label(status) %>: <strong><%= count %></strong></p>
+      <% end %>
+    </div></div>
+  </div>
+</div>

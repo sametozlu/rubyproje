@@ -1,0 +1,25 @@
+<h1>Bordro Raporu - <%= @month %>/<%= @year %></h1>
+<table>
+  <thead>
+    <tr>
+      <th>Çalışan</th>
+      <th>Brüt</th>
+      <th>Vergi</th>
+      <th>SGK</th>
+      <th>Diğer</th>
+      <th>Net</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @payrolls.each do |payroll| %>
+      <tr>
+        <td><%= payroll.employee.full_name %></td>
+        <td><%= payroll.gross_salary %></td>
+        <td><%= payroll.tax_deduction %></td>
+        <td><%= payroll.insurance_deduction %></td>
+        <td><%= payroll.other_deduction %></td>
+        <td><%= payroll.net_salary %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

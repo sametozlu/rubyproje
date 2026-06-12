@@ -1,0 +1,20 @@
+<%= form_with model: position do |form| %>
+  <%= render "shared/errors", object: position %>
+  <div class="mb-3">
+    <%= form.label :title, "Pozisyon Adı", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :department_id, "Departman", class: "form-label" %>
+    <%= form.collection_select :department_id, @departments, :id, :name, {}, class: "form-select", required: true %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :level, "Seviye", class: "form-label" %>
+    <%= form.text_field :level, class: "form-control", placeholder: "Junior / Mid / Senior" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :description, "Açıklama", class: "form-label" %>
+    <%= form.text_area :description, class: "form-control", rows: 3 %>
+  </div>
+  <%= form.submit "Kaydet", class: "btn btn-primary" %>
+<% end %>

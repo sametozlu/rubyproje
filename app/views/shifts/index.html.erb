@@ -1,0 +1,29 @@
+<% content_for :title, "Vardiyalar" %>
+<%= render "shared/page_header", title: "Vardiya Planı", action: link_to("Yeni Vardiya", new_shift_path, class: "btn btn-primary") %>
+
+<div class="row g-3 mb-4"><% @shifts.each do |shift| %>
+  <div class="col-md-4"><div class="card stat-card-v2"><div class="card-body">
+    <div class="d-flex align-items-center gap-2 mb-2"><span class="rounded-circle d-inline-block" style="width:12px;height:12px;background:<%= shift.color %>"></span>
+    <strong><%= shift.name %></strong></div>
+    <small><%= shift.start_time&.strftime("%H:%M") %> - <%= shift.end_time&.strftime("%H:%M") %></small>
+  </div></div></div>
+<% end %></div>
+
+<div class="card card-modern mb-3"><div class="card-header">Haftalık Atama Ekle</div><div class="card-body">
+<%= form_with url: shift_assignments_path do |f| %>
+  <div class="row g-2">
+    <div class="col-md-4"><%= select_tag "shift_assignment[employee_id]", options_from_collection_for_select(Employee.active_employees.includes(:user), :id, :full_name), class: "form-select", prompt: "Çalışan" %></div>
+    <div class="col-md-3"><%= select_tag "shift_assignment[shift_id]", options_from_collection_for_select(@shifts, :id, :name), class: "form-select", prompt: "Vardiya" %></div>
+    <div class="col-md-3"><%= date_field_tag "shift_assignment[work_date]", Date.current, class: "form-control" %></div>
+    <div class="col-md-2"><%= submit_tag "Ata", class: "btn btn-primary w-100" %></div>
+  </div>
+<% end %>
+</div></div>
+
+<div class="card table-card"><table class="table table-modern mb-0">
+  <thead><tr><th>Tarih</th><th>Çalışan</th><th>Vardiya</th><th></th></tr></thead>
+  <tbody><% @assignments.each do |a| %>
+    <tr><td><%= l(a.work_date) %></td><td><%= a.employee.full_name %></td><td><%= a.shift.name %></td>
+    <td><%= button_to "Sil", shift_assignment_path(a), method: :delete, class: "btn btn-sm btn-outline-danger" %></td></tr>
+  <% end %></tbody>
+</table></div>

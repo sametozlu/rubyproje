@@ -1,0 +1,78 @@
+<%= form_with model: employee do |form| %>
+  <%= render "shared/errors", object: employee %>
+
+  <h5 class="mb-3">Kullanıcı Bilgileri</h5>
+  <%= form.fields_for :user do |user_form| %>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= user_form.label :first_name, "Ad", class: "form-label" %>
+        <%= user_form.text_field :first_name, class: "form-control", required: true %>
+      </div>
+      <div class="col-md-6 mb-3">
+        <%= user_form.label :last_name, "Soyad", class: "form-label" %>
+        <%= user_form.text_field :last_name, class: "form-control", required: true %>
+      </div>
+    </div>
+    <div class="mb-3">
+      <%= user_form.label :email_address, "E-posta", class: "form-label" %>
+      <%= user_form.email_field :email_address, class: "form-control", required: true %>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <%= user_form.label :role, "Rol", class: "form-label" %>
+        <%= user_form.select :role, User.roles.keys.map { |r| [role_label(r), r] }, {}, class: "form-select" %>
+      </div>
+      <div class="col-md-4 mb-3">
+        <%= user_form.label :password, "Şifre", class: "form-label" %>
+        <%= user_form.password_field :password, class: "form-control", required: employee.new_record? %>
+      </div>
+      <div class="col-md-4 mb-3">
+        <%= user_form.label :password_confirmation, "Şifre Tekrar", class: "form-label" %>
+        <%= user_form.password_field :password_confirmation, class: "form-control", required: employee.new_record? %>
+      </div>
+    </div>
+  <% end %>
+
+  <hr>
+  <h5 class="mb-3">Çalışan Bilgileri</h5>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <%= form.label :employee_number, "Sicil No", class: "form-label" %>
+      <%= form.text_field :employee_number, class: "form-control", placeholder: "Otomatik oluşturulur" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :hire_date, "İşe Giriş", class: "form-label" %>
+      <%= form.date_field :hire_date, class: "form-control", required: true %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :status, "Durum", class: "form-label" %>
+      <%= form.select :status, Employee.statuses.keys.map { |s| [employee_status_label(s), s] }, {}, class: "form-select" %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <%= form.label :department_id, "Departman", class: "form-label" %>
+      <%= form.collection_select :department_id, @departments, :id, :name, { include_blank: "Seçiniz" }, class: "form-select" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :position_id, "Pozisyon", class: "form-label" %>
+      <%= form.collection_select :position_id, @positions, :id, :title, { include_blank: "Seçiniz" }, class: "form-select" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :manager_id, "Yönetici", class: "form-label" %>
+      <%= form.collection_select :manager_id, @managers, :id, :full_name, { include_blank: "Seçiniz" }, class: "form-select" %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <%= form.label :phone, "Telefon", class: "form-label" %>
+      <%= form.text_field :phone, class: "form-control" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :salary, "Maaş", class: "form-label" %>
+      <%= form.number_field :salary, class: "form-control", step: 0.01 %>
+    </div>
+  </div>
+
+  <%= form.submit "Kaydet", class: "btn btn-primary" %>
+<% end %>

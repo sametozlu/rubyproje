@@ -1,0 +1,8 @@
+<% content_for :title, "Yeni Onboarding" %>
+<div class="card card-modern"><div class="card-body">
+<%= form_with model: @template do |f| %>
+  <%= f.label :name, class: "form-label" %><%= f.text_field :name, class: "form-control mb-3", required: true %>
+  <%= f.label :description, class: "form-label" %><%= f.text_area :description, class: "form-control mb-3", rows: 2 %>
+  <%= f.submit "Oluştur", class: "btn btn-primary" %>
+<% end %>
+</div></div>

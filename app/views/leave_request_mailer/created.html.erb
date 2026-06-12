@@ -1,0 +1,7 @@
+<h2>Yeni İzin Talebi</h2>
+<p><strong><%= @employee.full_name %></strong> yeni bir izin talebi oluşturdu.</p>
+<ul>
+  <li>Tarih: <%= l(@leave_request.start_date) %> — <%= l(@leave_request.end_date) %></li>
+  <li>Gün: <%= @leave_request.days_count %></li>
+  <li>Tür: <%= leave_type_label(@leave_request.leave_type) %></li>
+</ul>

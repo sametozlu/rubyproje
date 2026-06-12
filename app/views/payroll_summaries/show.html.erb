@@ -1,0 +1,12 @@
+<h2 class="mb-4">Bordro Detayı - <%= @payroll_summary.period_label %></h2>
+<div class="card shadow-sm"><div class="card-body">
+  <p><strong>Çalışan:</strong> <%= @payroll_summary.employee.full_name %></p>
+  <p><strong>Brüt:</strong> <%= format_currency(@payroll_summary.gross_salary) %></p>
+  <p><strong>Vergi:</strong> <%= format_currency(@payroll_summary.tax_deduction) %></p>
+  <p><strong>SGK:</strong> <%= format_currency(@payroll_summary.insurance_deduction) %></p>
+  <p><strong>Diğer:</strong> <%= format_currency(@payroll_summary.other_deduction) %></p>
+  <p><strong>Net:</strong> <span class="fw-bold text-success"><%= format_currency(@payroll_summary.net_salary) %></span></p>
+  <% if current_user.hr? %>
+    <%= link_to "Düzenle", edit_payroll_summary_path(@payroll_summary), class: "btn btn-outline-primary" %>
+  <% end %>
+</div></div>
